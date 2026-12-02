@@ -41,6 +41,7 @@ from wbb import (
 )
 from wbb.core.decorators.errors import capture_err
 from wbb.utils import formatter
+from wbb.utils.constants import NO_LINK_PREVIEW
 from wbb.utils.dbfunctions import (
     add_gban_user,
     get_served_chats,
@@ -148,11 +149,11 @@ __**New Global Ban**__
         m2 = await app.send_message(
             GBAN_LOG_GROUP_ID,
             text=ban_text,
-            disable_web_page_preview=True,
+            link_preview_options=NO_LINK_PREVIEW,
         )
         await m.edit(
             f"Banned {user.mention} Globally!\nAction Log: {m2.link}",
-            disable_web_page_preview=True,
+            link_preview_options=NO_LINK_PREVIEW,
         )
     except Exception:
         await message.reply_text(

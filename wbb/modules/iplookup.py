@@ -5,6 +5,7 @@ from pyrogram.types import Message
 
 from wbb import app
 from wbb.utils import http
+from wbb.utils.constants import NO_LINK_PREVIEW
 
 # For /help menu
 __MODULE__ = "iplookup"
@@ -41,5 +42,5 @@ async def ip_lookup(_, message: Message):
             f"Org: `{org}`\n"
             f"Map: https://www.google.fr/maps?q={location}\n"
         ),
-        disable_web_page_preview=True,
+        link_preview_options=NO_LINK_PREVIEW,
     )

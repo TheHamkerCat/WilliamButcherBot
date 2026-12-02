@@ -26,6 +26,7 @@ from pyrogram import filters
 from pyrogram.types import Message
 
 from wbb import SUDOERS, USERBOT_ID, USERBOT_PREFIX, app2, eor, log, telegraph
+from wbb.utils.constants import NO_LINK_PREVIEW
 
 __MODULE__ = "Userbot"
 TEXT = """
@@ -99,7 +100,7 @@ async def get_help(_, message: Message):
     await eor(
         message,
         text=__HELP__,
-        disable_web_page_preview=True,
+        link_preview_options=NO_LINK_PREVIEW,
     )
 
 

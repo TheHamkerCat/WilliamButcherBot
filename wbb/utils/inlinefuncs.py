@@ -65,6 +65,7 @@ from wbb.modules.music import (
     release_download,
     reserve_download,
 )
+from wbb.utils.constants import NO_LINK_PREVIEW
 from wbb.utils.functions import test_speedtest
 from wbb.utils.pastebin import paste
 
@@ -147,7 +148,7 @@ async def alive_function(answers):
             description="Check Bot's Stats",
             thumb_url="https://static2.aniimg.com/upload/20170515/414/c/d/7/cd7EEF.jpg",
             input_message_content=InputTextMessageContent(
-                msg, disable_web_page_preview=True
+                msg, link_preview_options=NO_LINK_PREVIEW
             ),
             reply_markup=buttons,
         )
@@ -242,7 +243,7 @@ async def google_search_func(answers, text):
                     title=i["titles"],
                     description=i["descriptions"],
                     input_message_content=InputTextMessageContent(
-                        msg, disable_web_page_preview=True
+                        msg, link_preview_options=NO_LINK_PREVIEW
                     ),
                 )
             )
@@ -305,7 +306,7 @@ async def torrent_func(answers, text):
                 title=title,
                 description=description,
                 input_message_content=InputTextMessageContent(
-                    caption, disable_web_page_preview=True
+                    caption, link_preview_options=NO_LINK_PREVIEW
                 ),
             )
         )
@@ -344,7 +345,7 @@ async def youtube_func(answers, text):
                 thumb_url=i.thumbnails[0],
                 description=description,
                 input_message_content=InputTextMessageContent(
-                    caption, disable_web_page_preview=True
+                    caption, link_preview_options=NO_LINK_PREVIEW
                 ),
                 reply_markup=buttons,
             )
@@ -438,7 +439,7 @@ async def tg_search_func(answers, text, user_id):
             description=message.text if message.text else "[NO_TEXT]",
             reply_markup=buttons,
             input_message_content=InputTextMessageContent(
-                caption, disable_web_page_preview=True
+                caption, link_preview_options=NO_LINK_PREVIEW
             ),
         )
         answers.append(result)
@@ -463,7 +464,7 @@ async def music_inline_func(answers, query):
                 title="ERROR",
                 description="Click Here To Know More.",
                 input_message_content=InputTextMessageContent(
-                    msg, disable_web_page_preview=True
+                    msg, link_preview_options=NO_LINK_PREVIEW
                 ),
             )
         )
@@ -716,7 +717,7 @@ async def info_inline_func(answers, peer):
         InlineQueryResultArticle(
             title="Found Peer.",
             input_message_content=InputTextMessageContent(
-                caption, disable_web_page_preview=True
+                caption, link_preview_options=NO_LINK_PREVIEW
             ),
         )
     )

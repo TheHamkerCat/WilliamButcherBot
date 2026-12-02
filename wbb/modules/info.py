@@ -28,6 +28,7 @@ from pyrogram.types import Message
 
 from wbb import SUDOERS, app
 from wbb.core.sections import section
+from wbb.utils.constants import NO_LINK_PREVIEW
 from wbb.utils.dbfunctions import is_gbanned_user, user_global_karma
 from wbb.utils.download import safe_download
 
@@ -115,11 +116,11 @@ async def info_func(_, message: Message):
         return await m.edit(f"{str(e)}, Perhaps you meant to use /chat_info ?")
 
     if not photo_id:
-        return await m.edit(info_caption, disable_web_page_preview=True)
+        return await m.edit(info_caption, link_preview_options=NO_LINK_PREVIEW)
     photo = await safe_download(app, photo_id, suffix=".jpg")
 
     try:
-        await message.reply_photo(photo, caption=info_caption, quote=False)
+        await message.answer_photo(photo, caption=info_caption)
         await m.delete()
     finally:
         os.remove(photo)
@@ -141,13 +142,11 @@ async def chat_info_func(_, message: Message):
 
         info_caption, photo_id = await get_chat_info(chat)
         if not photo_id:
-            return await m.edit(info_caption, disable_web_page_preview=True)
+            return await m.edit(info_caption, link_preview_options=NO_LINK_PREVIEW)
 
         photo = await safe_download(app, photo_id, suffix=".jpg")
         try:
-            await message.reply_photo(
-                photo, caption=info_caption, quote=False
-            )
+            await message.answer_photo(photo, caption=info_caption)
             await m.delete()
         finally:
             os.remove(photo)

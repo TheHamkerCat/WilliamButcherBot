@@ -36,6 +36,7 @@ from wbb.core.decorators.errors import capture_err
 from wbb.core.decorators.permissions import adminsOnly
 from wbb.core.keyboard import ikb
 from wbb.modules.admin import member_permissions
+from wbb.utils.constants import NO_LINK_PREVIEW
 from wbb.utils.dbfunctions import (
     delete_note,
     deleteall_notes,
@@ -200,7 +201,7 @@ async def get_one_note_userbot(_, message):
     data = _note["data"]
     file_id = _note.get("file_id")
     keyb = None
-    await get_reply(message, type, file_id, data, keyb, protect)
+    await get_reply(message, type, file_id, data, keyb)
 
 
 @app.on_message(filters.regex(r"^#.+") & filters.text & ~filters.private)
@@ -242,7 +243,7 @@ async def get_reply(message, type, file_id, data, keyb):
         await message.reply_text(
             text=data,
             reply_markup=keyb,
-            disable_web_page_preview=True,
+            link_preview_options=NO_LINK_PREVIEW,
         )
     if type == "sticker":
         await message.reply_sticker(

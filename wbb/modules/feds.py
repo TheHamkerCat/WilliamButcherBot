@@ -33,6 +33,7 @@ from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
 from wbb import BOT_ID, LOG_GROUP_ID, SUDOERS, app
 from wbb.core.decorators.errors import capture_err
+from wbb.utils.constants import NO_LINK_PREVIEW
 from wbb.utils.dbfeds import *
 from wbb.utils.functions import extract_user, extract_user_and_reason
 
@@ -757,11 +758,11 @@ __**New Federation Ban**__
         m2 = await app.send_message(
             info["log_group_id"],
             text=ban_text,
-            disable_web_page_preview=True,
+            link_preview_options=NO_LINK_PREVIEW,
         )
         await m.edit(
             f"Fed Banned {user.mention} !\nAction Log: {m2.link}",
-            disable_web_page_preview=True,
+            link_preview_options=NO_LINK_PREVIEW,
         )
     except Exception:
         await message.reply_text(
@@ -858,11 +859,11 @@ __**New Federation UnBan**__
         m2 = await app.send_message(
             info["log_group_id"],
             text=ban_text,
-            disable_web_page_preview=True,
+            link_preview_options=NO_LINK_PREVIEW,
         )
         await m.edit(
             f"Fed UnBanned {user.mention} !\nAction Log: {m2.link}",
-            disable_web_page_preview=True,
+            link_preview_options=NO_LINK_PREVIEW,
         )
     except Exception:
         await message.reply_text(

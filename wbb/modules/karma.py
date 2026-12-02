@@ -203,7 +203,7 @@ async def command_karma(_, message):
             
         except Exception as e:
             await m.edit(f"An error occurred: {str(e)}")
-            rais
+            raise
     
     else:
         if not message.reply_to_message.from_user:

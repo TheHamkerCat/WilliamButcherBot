@@ -30,6 +30,7 @@ from pyrogram.errors import FloodWait
 from wbb import BOT_ID, BOT_NAME, SUDOERS, USERBOT_NAME, app, app2
 from wbb.core.decorators.errors import capture_err
 from wbb.modules import ALL_MODULES
+from wbb.utils.constants import NO_LINK_PREVIEW
 from wbb.utils.dbfunctions import (
     get_blacklist_filters_count,
     get_filters_count,
@@ -84,7 +85,7 @@ async def global_stats(_, message):
     m = await app.send_message(
         message.chat.id,
         text="__**Analysing Stats...**__",
-        disable_web_page_preview=True,
+        link_preview_options=NO_LINK_PREVIEW,
     )
 
     # For bot served chat and users count
@@ -168,4 +169,4 @@ async def global_stats(_, message):
     **{bots_ub} Bots.**
     **{privates_ub} Users.**
 """
-    await m.edit(msg, disable_web_page_preview=True)
+    await m.edit(msg, link_preview_options=NO_LINK_PREVIEW)

@@ -2,9 +2,16 @@
 
 from pyrogram.enums import ChatType, ParseMode
 from pyrogram.filters import command
-from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message
+from pyrogram.types import (
+    InlineKeyboardButton,
+    InlineKeyboardMarkup,
+    LinkPreviewOptions,
+    Message,
+)
 
 from wbb import BOT_USERNAME, app
+
+NO_LINK_PREVIEW = LinkPreviewOptions(is_disabled=True)
 
 MARKDOWN = """
 Read the below text carefully to find out how formatting works!
@@ -59,6 +66,6 @@ async def mkdwnhelp(_, m: Message):
         )
     else:
         await m.reply(
-            MARKDOWN, parse_mode=ParseMode.HTML, disable_web_page_preview=True
+            MARKDOWN, parse_mode=ParseMode.HTML, link_preview_options=NO_LINK_PREVIEW
         )
     return

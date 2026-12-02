@@ -35,6 +35,7 @@ from pyrogram.types import InputMediaPhoto, Message
 
 from wbb import MESSAGE_DUMP_CHAT, SUDOERS, USERBOT_PREFIX, app, app2, eor
 from wbb.core.decorators.errors import capture_err
+from wbb.utils.constants import NO_LINK_PREVIEW
 from wbb.utils.download import safe_download
 from wbb.utils.functions import get_file_id_from_message
 from wbb.utils.http import get
@@ -101,7 +102,7 @@ async def reverse_image_search(client, message: Message):
     except Exception:
         return await m.edit(
             f"**Result**: [Link]({location})",
-            disable_web_page_preview=True,
+            link_preview_options=NO_LINK_PREVIEW,
         )
 
     # Pass if no images detected
@@ -147,5 +148,5 @@ async def reverse_image_search(client, message: Message):
 
     await m.edit(
         text,
-        disable_web_page_preview=True,
+        link_preview_options=NO_LINK_PREVIEW,
     )

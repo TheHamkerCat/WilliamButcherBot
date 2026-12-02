@@ -23,6 +23,7 @@ from pyrogram.types import Message
 from wbb import RSS_DELAY, app, log
 from wbb.core.decorators.errors import capture_err
 from wbb.core.decorators.permissions import adminsOnly
+from wbb.utils.constants import NO_LINK_PREVIEW
 from wbb.utils.dbfunctions import (
     add_rss_feed,
     get_rss_feeds,
@@ -140,7 +141,7 @@ async def rss_worker():
                     continue
 
                 await app.send_message(
-                    chat, feed.parsed(), disable_web_page_preview=True
+                    chat, feed.parsed(), link_preview_options=NO_LINK_PREVIEW
                 )
                 await update_rss_feed(chat, feed.title)
             except TransientFeedError as e:
@@ -203,7 +204,7 @@ async def add_feed_func(_, m: Message):
     if await is_rss_active(chat_id):
         return await m.reply("[ERROR]: You already have an RSS feed enabled.")
     try:
-        await m.reply(feed.parsed(), disable_web_page_preview=True)
+        await m.reply(feed.parsed(), link_preview_options=NO_LINK_PREVIEW)
     except Exception:
         return await m.reply(ns)
     await add_rss_feed(chat_id, final_url, feed.title)

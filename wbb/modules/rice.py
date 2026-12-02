@@ -35,6 +35,7 @@ from pyrogram.types import (
 
 from wbb import app
 from wbb.core.decorators.errors import capture_err
+from wbb.utils.constants import NO_LINK_PREVIEW
 
 # NOTE: THIS MODULE IS SPECIFICALLY FOR @PatheticRice GROUP, YOU CAN REMOVE IT IN YOUR FORK IF YOU WANT TO
 
@@ -66,7 +67,6 @@ async def rice(_, message: Message):
                 ]
             ]
         ),
-        quote=True,
         parse_mode=ParseMode.MARKDOWN,
     )
 
@@ -115,7 +115,7 @@ async def callback_query_forward_rice(_, callback_query):
         f"**Approver**: {u_approver.mention()}\n"
         f"**Forwarded**: [Rice Gallery]({link})"
     )
-    await m_op.reply_text(reply_text, disable_web_page_preview=True)
+    await m_op.reply_text(reply_text, link_preview_options=NO_LINK_PREVIEW)
 
 
 @app.on_callback_query(filters.regex("ignore"))

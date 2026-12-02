@@ -36,6 +36,7 @@ from pyrogram import filters
 from wbb import SUDOERS, aiohttpsession as session
 from wbb import app, arq
 from wbb.core.decorators.errors import capture_err
+from wbb.utils.constants import NO_LINK_PREVIEW
 from wbb.utils.pastebin import paste
 
 __MODULE__ = "Music"
@@ -140,7 +141,7 @@ async def music(_, message):
     temp_dir = None
     try:
         m = await message.reply_text(
-            f"Downloading {url}", disable_web_page_preview=True
+            f"Downloading {url}", link_preview_options=NO_LINK_PREVIEW
         )
         loop = get_running_loop()
         music = await loop.run_in_executor(

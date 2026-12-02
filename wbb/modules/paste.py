@@ -82,15 +82,13 @@ async def paste_func(_, message: Message):
     kb = ikb({"Paste Link": link})
     try:
         if m.from_user.is_bot:
-            await message.reply_photo(
+            await message.answer_photo(
                 photo=link,
-                quote=False,
                 reply_markup=kb,
             )
         else:
-            await message.reply_photo(
+            await message.answer_photo(
                 photo=link,
-                quote=False,
                 caption=f"**Paste Link:** [Here]({link})",
             )
         await m.delete()

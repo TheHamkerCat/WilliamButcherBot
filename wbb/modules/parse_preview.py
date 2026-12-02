@@ -5,6 +5,7 @@ from pyrogram.types import Message
 
 from wbb import SUDOERS, USERBOT_PREFIX, app2, eor
 from wbb.core.sections import section
+from wbb.utils.constants import NO_LINK_PREVIEW
 
 
 @app2.on_message(
@@ -79,4 +80,4 @@ async def parse(_, message: Message):
             caption=text,
         )
 
-    await m_.edit(text, disable_web_page_preview=True)
+    await m_.edit(text, link_preview_options=NO_LINK_PREVIEW)

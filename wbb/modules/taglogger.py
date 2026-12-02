@@ -36,6 +36,7 @@ from wbb import (
 )
 from wbb.core.decorators.errors import capture_err
 from wbb.core.inline_keyboard import InlineKeyboard
+from wbb.utils.constants import NO_LINK_PREVIEW
 from wbb.utils.filter_groups import taglog_group
 
 IS_USERBOT_ONLINE = False
@@ -65,7 +66,7 @@ async def sendLog(message: Message):
         LOG_GROUP_ID,
         text=msg,
         reply_markup=button,
-        disable_web_page_preview=True,
+        link_preview_options=NO_LINK_PREVIEW,
     )
 
 

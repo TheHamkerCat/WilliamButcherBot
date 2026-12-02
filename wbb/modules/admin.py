@@ -40,6 +40,7 @@ from pyrogram.types import (
 from wbb import BOT_ID, SUDOERS, app, log
 from wbb.core.decorators.errors import capture_err
 from wbb.core.keyboard import ikb
+from wbb.utils.constants import NO_LINK_PREVIEW
 from wbb.utils.dbfunctions import (
     add_warn,
     get_warn,
@@ -377,7 +378,7 @@ async def list_ban_(c, message: Message):
             await app.ban_chat_member(username.strip("@"), userid)
             await asyncio.sleep(1)
         except FloodWait as e:
-            await asyncio.sleep(e.x)
+            await asyncio.sleep(e.value)
         except:
             continue
         count += 1
@@ -426,7 +427,7 @@ async def list_unban_(c, message: Message):
             await app.unban_chat_member(username.strip("@"), userid)
             await asyncio.sleep(1)
         except FloodWait as e:
-            await asyncio.sleep(e.x)
+            await asyncio.sleep(e.value)
         except:
             continue
         count += 1
@@ -558,12 +559,12 @@ async def pin(_, message: Message):
         await r.unpin()
         return await message.reply_text(
             f"**Unpinned [this]({r.link}) message.**",
-            disable_web_page_preview=True,
+            link_preview_options=NO_LINK_PREVIEW,
         )
     await r.pin(disable_notification=True)
     await message.reply(
         f"**Pinned [this]({r.link}) message.**",
-        disable_web_page_preview=True,
+        link_preview_options=NO_LINK_PREVIEW,
     )
     msg = "Please check the pinned message: ~ " + f"[Check, {r.link}]"
     filter_ = dict(type="text", data=msg)
@@ -858,7 +859,7 @@ async def invite(_, message):
         text = f"Here's This Group's Invite Link.\n\n{link}"
         if message.reply_to_message:
             await message.reply_to_message.reply_text(
-                text, disable_web_page_preview=True
+                text, link_preview_options=NO_LINK_PREVIEW
             )
         else:
-            await message.reply_text(text, disable_web_page_preview=True)
+            await message.reply_text(text, link_preview_options=NO_LINK_PREVIEW)

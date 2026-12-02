@@ -37,6 +37,7 @@ from wbb.core.decorators.permissions import adminsOnly
 from wbb.core.keyboard import ikb
 from wbb.modules.admin import member_permissions
 from wbb.modules.notes import extract_urls
+from wbb.utils.constants import NO_LINK_PREVIEW
 from wbb.utils.dbfunctions import (
     delete_filter,
     deleteall_filters,
@@ -216,7 +217,7 @@ async def filters_re(_, message):
                 await message.reply_text(
                     text=data,
                     reply_markup=keyb,
-                    disable_web_page_preview=True,
+                    link_preview_options=NO_LINK_PREVIEW,
                 )
             else:
                 if not file_id:

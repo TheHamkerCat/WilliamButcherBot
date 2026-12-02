@@ -34,6 +34,7 @@ from pyrogram import enums, filters
 from wbb import SUDOERS, USERBOT_PREFIX, app, app2, arq, eor
 from wbb.core.decorators.errors import capture_err
 from wbb.utils import random_line
+from wbb.utils.constants import NO_LINK_PREVIEW
 from wbb.utils.http import get
 
 __MODULE__ = "Misc"
@@ -203,7 +204,7 @@ async def getid(client, message):
     await eor(
         message,
         text=text,
-        disable_web_page_preview=True,
+        link_preview_options=NO_LINK_PREVIEW,
         parse_mode=enums.ParseMode.MARKDOWN,
     )
 

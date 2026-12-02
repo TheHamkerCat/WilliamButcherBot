@@ -3,6 +3,7 @@ from pyrogram.types import Message
 
 from wbb import app, telegraph
 from wbb.core.decorators.errors import capture_err
+from wbb.utils.constants import NO_LINK_PREVIEW
 
 __MODULE__ = "Telegraph"
 __HELP__ = "/telegraph [Page name]: Paste styled text on telegraph."
@@ -25,5 +26,5 @@ async def paste(_, message: Message):
     )
     return await message.reply(
         f"**Posted:** {page['url']}",
-        disable_web_page_preview=True,
+        link_preview_options=NO_LINK_PREVIEW,
     )
